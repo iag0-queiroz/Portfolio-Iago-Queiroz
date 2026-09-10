@@ -1,0 +1,77 @@
+Landing page de portfólio pessoal, protótipo focado 100% em estética. Leia até o final antes de gerar — há uma lista de "proibições" no fim que é tão importante quanto as instruções positivas.
+
+Conceito
+
+Site técnico e sério, preto + branco + cyan (estilo NES/8-bit clássico), com detalhes retrô-game APLICADOS DE FORMA LITERAL nos componentes (botões, cards, bordas) — não como vibe geral de "terminal cyberpunk". Siga as especificações técnicas abaixo exatamente, não interprete livremente.
+
+Paleta (exata)
+Fundo: 
+#0A0A0A
+Fundo secundário (cards): 
+#111111
+Texto principal: 
+#F5F5F5
+Texto secundário/dim: 
+#7A7A7A
+Destaque: 
+#4FFFEF (usar em no máximo 15% da tela — títulos-chave, bordas de hover, links — nunca como cor de fundo de bloco grande)
+SEM azul, SEM roxo, SEM verde. Só essas cores.
+Tipografia
+Títulos (h1, h2): "Press Start 2P" — usar SOMENTE em frases de até 4-5 palavras
+Corpo de texto, labels, nav: "JetBrains Mono"
+NUNCA usar Press Start 2P em parágrafos ou frases longas
+Especificação literal dos elementos "cartucho" (isso é o que faltou na v1 — seja específico, não vago)
+
+Botões:
+
+border: 3px solid #F5F5F5;
+box-shadow: 4px 4px 0px #4FFFEF; /* offset shadow sólida, sem blur */
+border-radius: 0px; /* cantos retos, sempre */
+background: transparent;
+padding: 12px 24px;
+transition: transform 0.1s;
+
+No hover: transform: translate(2px, 2px); box-shadow: 2px 2px 0px #4FFFEF; (o botão "afunda" visualmente, como um botão de console sendo pressionado)
+
+Cards (about, skills):
+
+border: 2px solid #F5F5F5;
+border-radius: 0px;
+box-shadow: 6px 6px 0px rgba(79, 255, 239, 0.3);
+background: #111111;
+
+Ícones de redes sociais (GitHub, LinkedIn):
+
+Dentro de um quadrado com border 2px solid, cantos retos, sem preenchimento
+No hover: inverte cores (fundo vira 
+#4FFFEF, ícone vira preto) — transição instantânea (0.05s), sem fade suave, simulando troca de sprite
+
+Cursor (se implementado):
+
+Cursor customizado quadrado simples de 12x12px na cor de destaque, sem suavização de movimento
+Estrutura de seções
+Hero
+Nome real, sem placeholder genérico tipo "João Victor" — pergunte ao usuário o nome se não tiver, mas NÃO invente um nome fictício
+Uma linha de identificação: local + universidade + ano (formato tipo log de sistema, ex: > SAO_LUIS_MA // UFMA // CS)
+Frase de headline curta e factual sobre o momento real da pessoa (estudante migrando de outra área para Engenharia de Dados) — direta, sem metáfora de "camadas" ou "sistemas que fazem sentido"
+Sobre
+Texto curto e literal: formação, background em robótica competitiva (FRC/FTC), migração para Engenharia de Dados. Tom direto, não inspiracional.
+Stack
+Lista simples dos nomes das tecnologias, SEM barra de progresso, SEM porcentagem, SEM número de qualquer tipo
+Apresentar como tags/blocos individuais com a borda "cartucho" especificada acima — cada tecnologia é um bloco separado, não uma lista corrida
+Tecnologias EXATAS a incluir (não adicionar nenhuma outra): Python, SQL, Git, Java, JavaScript, HTML, CSS
+Contato
+Links GitHub e LinkedIn (placeholder de URL)
+Email placeholder
+Botões usando a especificação "cartucho" acima
+Proibido (apareceu na v1, não repetir)
+❌ Barra de progresso ou porcentagem em qualquer skill/tecnologia
+❌ Qualquer tecnologia que não esteja na lista exata do item 3 (não incluir PostgreSQL, Docker, AWS, Spark, Arduino ou qualquer outra não listada)
+❌ Copy tipo "building systems that make sense", "the layer beneath the interface", ou qualquer frase abstrata de efeito sem informação concreta
+❌ Gradientes de qualquer tipo
+❌ Border-radius em qualquer elemento (tudo cantos retos, é parte da estética "cartucho")
+❌ Sombras com blur (todas as sombras devem ser sólidas/offset, sem blur)
+❌ Nome placeholder genérico fictício no hero
+Requisito final
+
+Depois de gerar, compare visualmente: se parece um dashboard de SaaS com fonte pixelada trocada por cima, está errado. O objetivo é parecer um cartucho de videogame físico traduzido para interface web — bordas grossas, sombras sólidas deslocadas, cantos retos, transições abruptas (não suaves) — mantendo o conteúdo sério e direto ao ponto.
