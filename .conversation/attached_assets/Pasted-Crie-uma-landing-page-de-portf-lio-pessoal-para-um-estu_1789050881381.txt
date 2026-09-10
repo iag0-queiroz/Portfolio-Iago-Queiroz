@@ -1,0 +1,60 @@
+Crie uma landing page de portfólio pessoal para um estudante de Ciência da Computação migrando para Engenharia de Dados. Este é um protótipo de ESTÉTICA — foco total em estilo visual, não em conteúdo final.
+
+Conceito visual
+
+Tema: sério e técnico, com detalhes pontuais inspirados em interfaces retrô de videogame (NES/8-bit) — SEM virar um site "fofo" ou infantil. A referência de games aparece só em pequenos detalhes, nunca na estrutura ou no tom geral.
+
+Paleta:
+
+Fundo: preto (
+#0A0A0A ou similar, não preto puro #000)
+Texto principal: branco (
+#F5F5F5)
+Cor de destaque: cyan estilo NES clássico (
+#4FFFEF ou 
+#5FFBF1) — usar com moderação, só em CTAs, links, bordas de destaque e hover states
+Sem gradientes. Sem roxo/azul genérico de IA. Paleta restrita a essas 3 cores.
+
+Tipografia:
+
+Fonte principal: pixel/monoespaçada estilo terminal — usar "Press Start 2P" (Google Fonts) para títulos grandes/hero, e "JetBrains Mono" para corpo de texto e labels (Press Start 2P é ilegível em blocos de texto longos, então reservar só para destaques curtos)
+Hierarquia clara: hero com fonte grande, resto do site legível e escaneável rápido
+
+Detalhes retrô pontuais (não estruturais):
+
+Botões com borda grossa dupla estilo "cartucho" (border sólida + sombra offset, sem blur, sem border-radius — cantos retos)
+Cursor customizado simples (opcional, se não afetar usabilidade)
+Pequenos ícones 8-bit/pixelados para links de redes sociais (GitHub, LinkedIn) — pode usar SVGs pixelados simples, não sprites de jogo completos
+Hover states com efeito de "flicker" ou deslocamento de 2-4px (não elaborado)
+Scanline sutil de fundo é opcional — só se ficar discreto, não deve prejudicar legibilidade
+
+Evitar completamente:
+
+Pixel art estrutural (personagens, sprites, cenários)
+Paleta pastel ou "Game Boy colorido"
+Qualquer coisa que pareça infantil ou brincalhão
+Gradientes, glassmorphism, ou qualquer padrão visual genérico de "site de IA"
+Emojis como ícones
+Estrutura de seções (nesta ordem)
+Hero
+Nome
+Título/tagline: algo como "Data Engineer em formação" ou "Estudante de Ciência da Computação → Engenharia de Dados" (usar texto placeholder, pode ajustar depois)
+Sem CTA de projetos por enquanto (protótipo não tem seção de projetos ainda)
+Sobre
+Bloco curto: Ciência da Computação na UFMA (São Luís, MA), background em robótica competitiva (FRC/FTC), migrando para Engenharia de Dados
+Texto placeholder é aceitável, o objetivo aqui é o estilo do bloco, não o copy final
+Skills/Stack
+Apresentar como algo tipo "inventory" ou "status" de RPG/jogo — ex: barras, tags em formato de "cartucho", ou lista com bullet estilizado — mas sem exagerar na metáfora de jogo
+Stack: Python, SQL, Git, Java, JavaScript, HTML, CSS (marcar quais são mais fortes visualmente, ex: com leve destaque, sem inventar níveis de proficiência)
+Contato
+Links para GitHub e LinkedIn (usar placeholder de URL)
+Pode incluir email de contato (placeholder)
+Botões com a estética de "cartucho" descrita acima
+Requisitos técnicos
+Totalmente responsivo (mobile-first)
+Sem dependência de frameworks pesados — HTML/CSS/JS puro ou React simples, o que for mais rápido de iterar no Replit
+Performance: carregamento rápido, sem assets pesados desnecessários
+Fonte via Google Fonts (Press Start 2P + JetBrains Mono)
+Importante
+
+Este é um protótipo para validar direção de estética antes de definir o conteúdo final. Priorize a qualidade visual e a sensação de "peça de design proposital" — não deve parecer um template genérico ou gerado por IA sem direção. Cada elemento visual (bordas, espaçamento, cor de destaque) deve parecer uma escolha deliberada.

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Data Portfolio"
+description = "A responsive personal portfolio landing page for a computer science student transitioning into data engineering, with a serious terminal-inspired visual language and restrained retro details."
+version = "1.0.0"
+id = "artifacts/data-portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19539
+
+[services.development]
+run = "pnpm --filter @workspace/data-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/data-portfolio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/data-portfolio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19539"
+BASE_PATH = "/"
