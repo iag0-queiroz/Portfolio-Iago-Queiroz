@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { FaLinkedinIn } from 'react-icons/fa6';
+import { SiGithub } from 'react-icons/si';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -12,15 +14,7 @@ const navItems = [
   { label: 'contact', href: '#contact' },
 ];
 
-const skills = [
-  { name: 'Python', level: '84%', width: '84%' },
-  { name: 'SQL', level: '78%', width: '78%' },
-  { name: 'Data modeling', level: '66%', width: '66%' },
-  { name: 'Linux / Git', level: '72%', width: '72%' },
-  { name: 'Distributed systems', level: '54%', width: '54%' },
-];
-
-const tools = ['Python', 'PostgreSQL', 'Pandas', 'Docker', 'Git', 'Apache Spark', 'Arduino', 'AWS'];
+const technologies = ['Python', 'SQL', 'Git', 'Java', 'JavaScript', 'HTML', 'CSS'];
 
 function PortfolioPage() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -44,7 +38,7 @@ function PortfolioPage() {
       <header className="site-header" data-testid="header-site">
         <div className="header-inner">
           <a className="brand" href="#top" data-testid="link-brand">
-            JV<em>_</em>
+            IQ<em>_</em>
           </a>
           <nav className="nav-links" aria-label="Primary navigation">
             {navItems.map((item) => (
@@ -77,18 +71,17 @@ function PortfolioPage() {
 
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="section-inner hero-content">
-          <div className="eyebrow" data-testid="text-hero-eyebrow">São Luís, MA // UFMA // CS '26</div>
+          <div className="eyebrow" data-testid="text-hero-eyebrow">&gt; SAO_LUIS_MA // UFMA // CS</div>
           <h1 className="hero-title" id="hero-title" data-testid="text-hero-title">
-            Building systems
-            <span>that make sense.</span>
+            Iago Queiroz
           </h1>
+          <p className="hero-role" data-testid="text-hero-role">Ciência da Computação → Engenharia de Dados</p>
           <p className="hero-description" data-testid="text-hero-description">
-            I&apos;m João Victor, a computer science student moving from competitive robotics
-            into data engineering. I like the layer beneath the interface: reliable pipelines,
-            clean models, and tools that stay understandable under pressure.
+            Estudante de Ciência da Computação na UFMA, com background em robótica competitiva
+            (FRC/FTC), migrando para Engenharia de Dados.
           </p>
           <div className="hero-actions">
-            <a className="cartouche" href="#about" data-testid="link-hero-about">read the brief&nbsp; →</a>
+            <a className="cartouche" href="#about" data-testid="link-hero-about">ver perfil&nbsp; →</a>
             <button className="cartouche secondary" type="button" onClick={handleCopyEmail} data-testid="button-copy-email">
               {emailCopied ? 'email copied' : 'copy contact'}
             </button>
@@ -100,32 +93,26 @@ function PortfolioPage() {
         <div className="section-inner">
           <div className="section-heading">
             <div>
-              <div className="section-kicker">01 / context</div>
-              <h2 className="section-title" id="about-title">A practical point of view.</h2>
+              <div className="section-kicker">context</div>
+              <h2 className="section-title" id="about-title">Sobre Iago</h2>
             </div>
-            <div className="section-index" data-testid="text-about-index">[ 001 ]</div>
           </div>
           <div className="about-grid">
-            <div className="about-copy" data-testid="text-about-copy">
+            <div className="about-card" data-testid="text-about-copy">
               <p>
-                Before I cared about orchestration, I cared about whether a robot would move
-                when the match started. As a member of <strong>FRC and FTC teams</strong>,
-                I learned to debug with a clock running, communicate without ceremony, and
-                design for the real world instead of the happy path.
+                Estudante de Ciência da Computação na Universidade Federal do Maranhão
+                (UFMA), em São Luís, MA.
               </p>
               <p>
-                At <strong>UFMA</strong>, that instinct has moved upstream. I&apos;m studying
-                how raw events become useful decisions: how schemas age, how jobs fail, and
-                how a small data system can be made legible to the next person who inherits it.
-              </p>
-              <p>
-                I&apos;m early in the transition, but not vague about the direction. Build less
-                noise. Keep the signal. Leave better documentation than you found.
+                Background em robótica competitiva com <strong>FRC e FTC</strong>. Atualmente,
+                estou migrando para Engenharia de Dados.
               </p>
             </div>
-            <aside className="signal-box" data-testid="status-current-focus">
-              <p>current signal</p>
-              <strong>Turning hardware discipline into data infrastructure.</strong>
+            <aside className="about-card about-card-detail" data-testid="status-current-focus">
+              <p>formação</p>
+              <strong>Ciência da Computação</strong>
+              <p>direção</p>
+              <strong>Engenharia de Dados</strong>
             </aside>
           </div>
         </div>
@@ -135,39 +122,17 @@ function PortfolioPage() {
         <div className="section-inner">
           <div className="section-heading">
             <div>
-              <div className="section-kicker">02 / inventory</div>
-              <h2 className="section-title" id="stack-title">The working stack.</h2>
+              <div className="section-kicker">stack</div>
+              <h2 className="section-title" id="stack-title">Tecnologias</h2>
             </div>
-            <div className="section-index" data-testid="text-stack-index">[ 002 ]</div>
           </div>
-          <div className="inventory">
-            <div className="inventory-panel" data-testid="panel-skill-status">
-              <div className="panel-header">
-                <span>skill_status.log</span>
-                <span>updated // 2024.11</span>
-              </div>
-              {skills.map((skill) => (
-                <div className="skill-row" key={skill.name} data-testid={`row-skill-${skill.name.toLowerCase().replaceAll(' ', '-')}`}>
-                  <span className="skill-name">{skill.name}</span>
-                  <div className="meter" aria-label={`${skill.name}: ${skill.level}`}>
-                    <div className="meter-fill" style={{ width: skill.width }} />
-                  </div>
-                  <span className="skill-level">{skill.level}</span>
-                </div>
+          <div className="technology-card" data-testid="panel-toolchain">
+            <div className="technology-list">
+              {technologies.map((technology) => (
+                <span className="technology-tag" key={technology} data-testid={`tag-technology-${technology.toLowerCase()}`}>
+                  {technology}
+                </span>
               ))}
-            </div>
-            <div className="inventory-panel" data-testid="panel-toolchain">
-              <div className="panel-header">
-                <span>toolchain.txt</span>
-                <span>8 loaded</span>
-              </div>
-              <div className="tools-list">
-                {tools.map((tool) => (
-                  <span className="tool-chip" key={tool} data-testid={`tag-tool-${tool.toLowerCase().replaceAll(' ', '-')}`}>
-                    {tool}
-                  </span>
-                ))}
-              </div>
             </div>
           </div>
         </div>
@@ -177,20 +142,18 @@ function PortfolioPage() {
         <div className="section-inner">
           <div className="section-heading">
             <div>
-              <div className="section-kicker">03 / open channel</div>
-              <h2 className="section-title" id="contact-title">Let&apos;s make the data useful.</h2>
+              <div className="section-kicker">contato</div>
+              <h2 className="section-title" id="contact-title">Fale comigo</h2>
             </div>
-            <div className="section-index" data-testid="text-contact-index">[ 003 ]</div>
           </div>
           <div className="contact-layout">
             <div>
               <div className="contact-call" data-testid="text-contact-call">
-                Got a messy dataset,
-                <span> a hard problem,</span> or a team that likes asking why?
+                Interesse em Engenharia de Dados,
+                <span> robótica ou tecnologia?</span>
               </div>
               <p className="contact-note" data-testid="text-contact-note">
-                I&apos;m open to internships, research conversations, and projects where curiosity
-                needs to become something dependable.
+                Estou aberto a conversas sobre estágio, pesquisa e projetos.
               </p>
             </div>
             <div className="contact-links">
@@ -198,13 +161,19 @@ function PortfolioPage() {
                 <small>email</small>
                 hello@joaovictor.dev
               </a>
-              <a className="contact-link" href="https://github.com/joaovictor-dev" target="_blank" rel="noreferrer" data-testid="link-github">
-                <small>code // placeholder</small>
-                github.com/joaovictor-dev
+              <a className="contact-link" href="https://github.com/iago-queiroz" target="_blank" rel="noreferrer" data-testid="link-github">
+                <span className="social-icon" aria-hidden="true"><SiGithub /></span>
+                <span className="contact-link-copy">
+                  <small>github // placeholder</small>
+                  github.com/iago-queiroz
+                </span>
               </a>
-              <a className="contact-link" href="https://www.linkedin.com/in/joaovictor-dev/" target="_blank" rel="noreferrer" data-testid="link-linkedin">
-                <small>network // placeholder</small>
-                linkedin.com/in/joaovictor-dev
+              <a className="contact-link" href="https://www.linkedin.com/in/iago-queiroz/" target="_blank" rel="noreferrer" data-testid="link-linkedin">
+                <span className="social-icon" aria-hidden="true"><FaLinkedinIn /></span>
+                <span className="contact-link-copy">
+                  <small>linkedin // placeholder</small>
+                  linkedin.com/in/iago-queiroz
+                </span>
               </a>
             </div>
           </div>
@@ -212,7 +181,7 @@ function PortfolioPage() {
       </section>
 
       <footer className="section-inner footer" data-testid="footer-site">
-        <span>© 2024 JV // built in São Luís</span>
+        <span>IQ // São Luís, MA</span>
         <span>status: available_</span>
       </footer>
     </main>
