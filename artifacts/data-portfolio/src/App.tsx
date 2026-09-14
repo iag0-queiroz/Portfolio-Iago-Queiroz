@@ -70,22 +70,32 @@ function PortfolioPage() {
       </header>
 
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <div className="section-inner hero-content">
-          <div className="eyebrow" data-testid="text-hero-eyebrow">&gt; SAO_LUIS_MA // UFMA // CS</div>
-          <h1 className="hero-title" id="hero-title" data-testid="text-hero-title">
-            Iago Queiroz
-          </h1>
-          <p className="hero-role" data-testid="text-hero-role">Ciência da Computação → Engenharia de Dados</p>
-          <p className="hero-description" data-testid="text-hero-description">
-            Estudante de Ciência da Computação na UFMA, com background em robótica competitiva
-            (FRC/FTC), migrando para Engenharia de Dados.
-          </p>
-          <div className="hero-actions">
-            <a className="cartouche" href="#about" data-testid="link-hero-about">ver perfil&nbsp; →</a>
-            <button className="cartouche secondary" type="button" onClick={handleCopyEmail} data-testid="button-copy-email">
-              {emailCopied ? 'email copied' : 'copy contact'}
-            </button>
+        <div className="section-inner hero-grid">
+          <div className="hero-content">
+            <div className="eyebrow" data-testid="text-hero-eyebrow">[ 01 // DATA &amp; ROBOTICS // SÃO LUÍS ]</div>
+            <h1 className="hero-title" id="hero-title" data-testid="text-hero-title">
+              Iago Queiroz
+            </h1>
+            <p className="hero-role" data-testid="text-hero-role">
+              Estudante de Ciência da Computação migrando de robótica competitiva para Engenharia de Dados.
+            </p>
+            <p className="hero-description" data-testid="text-hero-description">
+              UFMA // São Luís, MA // background em FRC e FTC.
+            </p>
+            <div className="hero-actions">
+              <a className="cartouche" href="#about" data-testid="link-hero-about">ver perfil&nbsp; →</a>
+              <button className="cartouche secondary" type="button" onClick={handleCopyEmail} data-testid="button-copy-email">
+                {emailCopied ? 'email copied' : 'copy contact'}
+              </button>
+            </div>
           </div>
+          <aside className="portrait-panel" data-testid="panel-portrait">
+            <div className="portrait-silhouette" aria-hidden="true">
+              <span className="silhouette-head" />
+              <span className="silhouette-body" />
+            </div>
+            <div className="portrait-caption">[ silhouette // placeholder ]</div>
+          </aside>
         </div>
       </section>
 
@@ -93,8 +103,8 @@ function PortfolioPage() {
         <div className="section-inner">
           <div className="section-heading">
             <div>
-              <div className="section-kicker">context</div>
-              <h2 className="section-title" id="about-title">Sobre Iago</h2>
+              <div className="section-kicker">[ 02 // ABOUT ]</div>
+              <h2 className="section-title" id="about-title">Perfil direto</h2>
             </div>
           </div>
           <div className="about-grid">
@@ -109,10 +119,10 @@ function PortfolioPage() {
               </p>
             </div>
             <aside className="about-card about-card-detail" data-testid="status-current-focus">
+              <p>local</p>
+              <strong>São Luís, MA</strong>
               <p>formação</p>
-              <strong>Ciência da Computação</strong>
-              <p>direção</p>
-              <strong>Engenharia de Dados</strong>
+              <strong>UFMA // Ciência da Computação</strong>
             </aside>
           </div>
         </div>
@@ -122,7 +132,7 @@ function PortfolioPage() {
         <div className="section-inner">
           <div className="section-heading">
             <div>
-              <div className="section-kicker">stack</div>
+              <div className="section-kicker">[ 03 // STACK ]</div>
               <h2 className="section-title" id="stack-title">Tecnologias</h2>
             </div>
           </div>
@@ -142,7 +152,7 @@ function PortfolioPage() {
         <div className="section-inner">
           <div className="section-heading">
             <div>
-              <div className="section-kicker">contato</div>
+              <div className="section-kicker">[ 04 // CONTACT ]</div>
               <h2 className="section-title" id="contact-title">Fale comigo</h2>
             </div>
           </div>
