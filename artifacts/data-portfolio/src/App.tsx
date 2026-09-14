@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { FaLinkedinIn } from 'react-icons/fa6';
 import { SiGithub } from 'react-icons/si';
 import { ErrorBoundary } from '@/components/error-boundary';
@@ -16,33 +17,69 @@ const navItems = [
 
 const technologies = ['Python', 'SQL', 'Git', 'Java', 'JavaScript', 'HTML', 'CSS'];
 
+const panelVariants: Variants = {
+  hidden: { opacity: 0, y: 34, x: -8 },
+  visible: (index = 0) => ({
+    opacity: 1,
+    y: 0,
+    x: 0,
+    transition: { delay: index * 0.08, duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+  }),
+};
+
+const reducedPanelVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.01 } },
+};
+
+function AnimatedPanel({
+  children,
+  className,
+  index = 0,
+  id,
+}: {
+  children: ReactNode;
+  className?: string;
+  index?: number;
+  id?: string;
+}) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.div
+      id={id}
+      className={className}
+      custom={index}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.18 }}
+      variants={reduceMotion ? reducedPanelVariants : panelVariants}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 function PortfolioPage() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [typedLine, setTypedLine] = useState('');
+  const reduceMotion = useReducedMotion();
+  const terminalLine = '> SAO_LUIS_MA // UFMA // DATA_ENG';
 
   useEffect(() => {
-    const revealItems = document.querySelectorAll<HTMLElement>('.reveal');
-
-    if (!('IntersectionObserver' in window)) {
-      revealItems.forEach((item) => item.classList.add('is-visible'));
+    if (reduceMotion) {
+      setTypedLine(terminalLine);
       return;
     }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.16 },
-    );
-
-    revealItems.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, []);
+    let cursor = 0;
+    setTypedLine('');
+    const timer = window.setInterval(() => {
+      cursor += 1;
+      setTypedLine(terminalLine.slice(0, cursor));
+      if (cursor === terminalLine.length) window.clearInterval(timer);
+    }, 48);
+    return () => window.clearInterval(timer);
+  }, [reduceMotion]);
 
   const handleCopyEmail = async () => {
     const email = 'hello@joaovictor.dev';
@@ -61,7 +98,7 @@ function PortfolioPage() {
     <main className="portfolio-root">
       <header className="site-header" data-testid="header-site">
         <div className="header-inner">
-          <a className="brand" href="#top" data-testid="link-brand">
+          <a className="brand" href="#top" data-testid="link-brand" aria-label="Iago Queiroz home">
             IQ<em>_</em>
           </a>
           <nav className="nav-links" aria-label="Primary navigation">
@@ -96,64 +133,86 @@ function PortfolioPage() {
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="section-inner hero-grid">
           <div className="hero-content">
-            <div className="eyebrow" data-testid="text-hero-eyebrow">[ 01 // DATA &amp; ROBOTICS // SÃO LUÍS ]</div>
-            <h1 className="hero-title" id="hero-title" data-testid="text-hero-title">
-              Iago Queiroz
-            </h1>
-            <p className="hero-role" data-testid="text-hero-role">
+            <motion.div
+              className="eyebrow"
+              data-testid="text-hero-eyebrow"
+              initial={{ opacity: 0, x: -18 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: reduceMotion ? 0.01 : 0.5, delay: reduceMotion ? 0 : 0.15 }}
+            >
+              {typedLine}
+              <span className="type-cursor" aria-hidden="true">_</span>
+            </motion.div>
+            <motion.h1
+              className="hero-title"
+              id="hero-title"
+              data-testid="text-hero-title"
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: reduceMotion ? 0 : 0.5 }}
+            >
+              Iago <span>Queiroz</span>
+            </motion.h1>
+            <motion.p
+              className="hero-role"
+              data-testid="text-hero-role"
+              initial={{ opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduceMotion ? 0.01 : 0.55, delay: reduceMotion ? 0 : 0.7 }}
+            >
               Estudante de Ciência da Computação migrando de robótica competitiva para Engenharia de Dados.
-            </p>
-            <p className="hero-description" data-testid="text-hero-description">
+            </motion.p>
+            <motion.p
+              className="hero-description"
+              data-testid="text-hero-description"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduceMotion ? 0.01 : 0.5, delay: reduceMotion ? 0 : 0.82 }}
+            >
               UFMA // São Luís, MA // background em FRC e FTC.
-            </p>
-            <div className="hero-actions">
-              <a className="cartouche" href="#about" data-testid="link-hero-about">ver perfil&nbsp; →</a>
-              <button className="cartouche secondary" type="button" onClick={handleCopyEmail} data-testid="button-copy-email">
+            </motion.p>
+            <motion.div
+              className="hero-actions"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduceMotion ? 0.01 : 0.5, delay: reduceMotion ? 0 : 0.95 }}
+            >
+              <a className="pixel-button primary" href="#about" data-testid="link-hero-about">ver perfil&nbsp; →</a>
+              <button className="pixel-button secondary" type="button" onClick={handleCopyEmail} data-testid="button-copy-email">
                 {emailCopied ? 'email copied' : 'copy contact'}
               </button>
-            </div>
+            </motion.div>
           </div>
-          <aside className="portrait-panel lizard-panel" data-testid="panel-lizard">
-            <div className="lizard-stage">
-              <div className="lizard-label">[ ORIGINAL SPRITE // FAUNA ]</div>
-              <svg
-                className="lizard-illustration"
-                viewBox="0 0 320 240"
-                role="img"
-                aria-label="Ilustração original de um lagarto em pixel art"
-                shapeRendering="crispEdges"
-              >
-                <g className="lizard-creature">
-                  <path className="lizard-tail" d="M122 130 C85 132 63 146 29 132 C59 164 96 164 137 146" />
-                  <path className="lizard-body" d="M102 103 L151 83 L219 98 L236 130 L203 155 L139 151 L96 132 Z" />
-                  <path className="lizard-head" d="M202 96 L250 87 L285 107 L277 134 L237 137 L218 124 Z" />
-                  <path className="lizard-leg" d="M132 140 L108 170 L81 181 L91 188 L122 179 L151 151 Z" />
-                  <path className="lizard-leg lizard-leg-back" d="M188 146 L181 180 L157 198 L166 204 L195 187 L210 153 Z" />
-                  <path className="lizard-leg" d="M217 139 L241 163 L267 170 L263 180 L234 175 L204 150 Z" />
-                  <path className="lizard-foot" d="M81 181 L65 181 L58 188 L82 188 L91 184 Z" />
-                  <path className="lizard-foot" d="M157 198 L143 207 L145 214 L168 204 Z" />
-                  <path className="lizard-foot" d="M263 170 L279 172 L286 179 L263 180 Z" />
-                  <rect className="lizard-eye" x="257" y="101" width="9" height="9" />
-                  <path className="lizard-mouth" d="M248 126 L276 126" />
-                  <path className="lizard-spine" d="M137 92 L146 72 L156 88 L166 65 L177 90 L188 70 L196 96" />
-                </g>
-              </svg>
+          <motion.aside
+            className="portrait-panel"
+            data-testid="panel-gengar"
+            initial={{ opacity: 0, x: 34, rotate: 2 }}
+            animate={{ opacity: 1, x: 0, rotate: 0 }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.8, delay: reduceMotion ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="portrait-frame">
+              <span className="portrait-tag">PERSONAL // SIGNAL</span>
+              <img
+                className="portrait-image"
+                src="/assets/gengar.jpg"
+                alt="Gengar plush wearing glasses in a room with illustrated artwork"
+                data-testid="img-gengar"
+              />
             </div>
-            <div className="portrait-caption">[ LIZARD // ACTIVE SPRITE ]</div>
-          </aside>
+            <div className="portrait-caption">[ REAL IMAGE // GENGAR MODE ]</div>
+          </motion.aside>
         </div>
       </section>
 
-      <section className="section reveal" id="about" aria-labelledby="about-title">
+      <section className="section" id="about" aria-labelledby="about-title">
         <div className="section-inner">
-          <div className="section-heading">
-            <div>
-              <div className="section-kicker">[ 02 // ABOUT ]</div>
-              <h2 className="section-title" id="about-title">Perfil direto</h2>
-            </div>
-          </div>
+          <AnimatedPanel className="section-heading" index={0}>
+            <span className="section-number">01 / 04</span>
+            <div className="section-kicker">[ about // origin story ]</div>
+            <h2 className="section-title" id="about-title">Perfil direto</h2>
+          </AnimatedPanel>
           <div className="about-grid">
-            <div className="about-card" data-testid="text-about-copy">
+            <AnimatedPanel className="about-card" index={1} id="about-copy">
               <p>
                 Estudante de Ciência da Computação na Universidade Federal do Maranhão
                 (UFMA), em São Luís, MA.
@@ -162,47 +221,54 @@ function PortfolioPage() {
                 Background em robótica competitiva com <strong>FRC e FTC</strong>. Atualmente,
                 estou migrando para Engenharia de Dados.
               </p>
-            </div>
-            <aside className="about-card about-card-detail" data-testid="status-current-focus">
+            </AnimatedPanel>
+            <AnimatedPanel className="about-card about-card-detail" index={2} id="about-details">
               <p>local</p>
               <strong>São Luís, MA</strong>
               <p>formação</p>
               <strong>UFMA // Ciência da Computação</strong>
-            </aside>
+            </AnimatedPanel>
           </div>
         </div>
       </section>
 
-      <section className="section reveal" id="stack" aria-labelledby="stack-title">
+      <section className="section" id="stack" aria-labelledby="stack-title">
         <div className="section-inner">
-          <div className="section-heading">
-            <div>
-              <div className="section-kicker">[ 03 // STACK ]</div>
-              <h2 className="section-title" id="stack-title">Tecnologias</h2>
-            </div>
-          </div>
-          <div className="technology-card" data-testid="panel-toolchain">
+          <AnimatedPanel className="section-heading" index={0}>
+            <span className="section-number">02 / 04</span>
+            <div className="section-kicker">[ stack // current loadout ]</div>
+            <h2 className="section-title" id="stack-title">Tecnologias</h2>
+          </AnimatedPanel>
+          <AnimatedPanel className="technology-card" index={1} id="toolchain">
             <div className="technology-list">
-              {technologies.map((technology) => (
-                <span className="technology-tag" key={technology} data-testid={`tag-technology-${technology.toLowerCase()}`}>
+              {technologies.map((technology, index) => (
+                <motion.span
+                  className="technology-tag"
+                  key={technology}
+                  data-testid={`tag-technology-${technology.toLowerCase()}`}
+                  tabIndex={0}
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ delay: reduceMotion ? 0 : 0.12 + index * 0.06, duration: reduceMotion ? 0.01 : 0.35 }}
+                >
                   {technology}
-                </span>
+                </motion.span>
               ))}
             </div>
-          </div>
+          </AnimatedPanel>
         </div>
       </section>
 
-      <section className="section contact-section reveal" id="contact" aria-labelledby="contact-title">
+      <section className="section contact-section" id="contact" aria-labelledby="contact-title">
         <div className="section-inner">
-          <div className="section-heading">
-            <div>
-              <div className="section-kicker">[ 04 // CONTACT ]</div>
-              <h2 className="section-title" id="contact-title">Fale comigo</h2>
-            </div>
-          </div>
+          <AnimatedPanel className="section-heading" index={0}>
+            <span className="section-number">03 / 04</span>
+            <div className="section-kicker">[ contact // open channel ]</div>
+            <h2 className="section-title" id="contact-title">Fale comigo</h2>
+          </AnimatedPanel>
           <div className="contact-layout">
-            <div>
+            <AnimatedPanel index={1}>
               <div className="contact-call" data-testid="text-contact-call">
                 Interesse em Engenharia de Dados,
                 <span> robótica ou tecnologia?</span>
@@ -210,11 +276,13 @@ function PortfolioPage() {
               <p className="contact-note" data-testid="text-contact-note">
                 Estou aberto a conversas sobre estágio, pesquisa e projetos.
               </p>
-            </div>
-            <div className="contact-links">
+            </AnimatedPanel>
+            <AnimatedPanel className="contact-links" index={2}>
               <a className="contact-link" href="mailto:hello@joaovictor.dev" data-testid="link-email">
-                <small>email</small>
-                hello@joaovictor.dev
+                <span className="contact-link-copy">
+                  <small>email</small>
+                  hello@joaovictor.dev
+                </span>
               </a>
               <a className="contact-link" href="https://github.com/iago-queiroz" target="_blank" rel="noreferrer" data-testid="link-github">
                 <span className="social-icon" aria-hidden="true"><SiGithub /></span>
@@ -230,7 +298,7 @@ function PortfolioPage() {
                   linkedin.com/in/iago-queiroz
                 </span>
               </a>
-            </div>
+            </AnimatedPanel>
           </div>
         </div>
       </section>
