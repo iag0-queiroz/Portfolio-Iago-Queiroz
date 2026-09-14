@@ -53,6 +53,22 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes lizard-breathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-4px) scaleY(1.02); }
+}
+
+@keyframes tail-flick {
+  0%, 70%, 100% { transform: rotate(0deg); }
+  76% { transform: rotate(-4deg); }
+  83% { transform: rotate(5deg); }
+}
+
+@keyframes eye-blink {
+  0%, 44%, 48%, 100% { transform: scaleY(1); }
+  46% { transform: scaleY(0.1); }
+}
+
 .portfolio-root {
   position: relative;
   min-height: 100dvh;
@@ -288,7 +304,7 @@
   background-blend-mode: normal;
 }
 
-.portrait-silhouette {
+.lizard-stage {
   position: relative;
   min-height: 300px;
   overflow: hidden;
@@ -296,46 +312,79 @@
   background: var(--color-bg);
 }
 
-.silhouette-head,
-.silhouette-body {
+.lizard-label {
   position: absolute;
-  display: block;
-  background: var(--color-text);
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  color: var(--color-dim);
+  font: 700 9px var(--font-label);
+  letter-spacing: 0.08em;
 }
 
-.silhouette-head {
-  width: 112px;
-  height: 112px;
-  top: 42px;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 8px solid var(--color-bg);
-  outline: 2px solid var(--color-text);
-  background-color: var(--color-dim);
-  background-image: repeating-linear-gradient(
-    135deg,
-    var(--color-dim) 0,
-    var(--color-dim) 7px,
-    var(--color-line) 7px,
-    var(--color-line) 9px
-  );
+.lizard-illustration {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: visible;
 }
 
-.silhouette-body {
-  width: 220px;
-  height: 170px;
-  bottom: -28px;
-  left: 50%;
-  transform: translateX(-50%);
-  clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%);
-  background-color: var(--color-text);
-  background-image: repeating-linear-gradient(
-    45deg,
-    var(--color-text) 0,
-    var(--color-text) 7px,
-    var(--color-dim) 7px,
-    var(--color-dim) 9px
-  );
+.lizard-creature {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lizard-breathe 2.8s steps(4, end) infinite;
+}
+
+.lizard-body {
+  fill: var(--color-text);
+  stroke: var(--color-text);
+  stroke-width: 4;
+}
+
+.lizard-head {
+  fill: var(--color-dim);
+  stroke: var(--color-text);
+  stroke-width: 4;
+}
+
+.lizard-tail,
+.lizard-leg,
+.lizard-foot,
+.lizard-spine {
+  fill: var(--color-neon);
+  stroke: var(--color-neon);
+  stroke-width: 5;
+}
+
+.lizard-tail {
+  fill: none;
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: tail-flick 1.7s steps(4, end) infinite;
+}
+
+.lizard-leg,
+.lizard-foot {
+  stroke: var(--color-text);
+}
+
+.lizard-spine {
+  fill: none;
+  stroke: var(--color-bg);
+  stroke-width: 5;
+}
+
+.lizard-eye {
+  fill: var(--color-bg);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eye-blink 4.5s steps(1, end) infinite;
+}
+
+.lizard-mouth {
+  fill: none;
+  stroke: var(--color-bg);
+  stroke-width: 3;
 }
 
 .portrait-caption {
@@ -346,6 +395,17 @@
 .section {
   padding: 112px 0;
   border-bottom: 3px solid var(--color-text);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s steps(5, end), transform 0.5s steps(5, end);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .section-heading {
@@ -604,5 +664,10 @@
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

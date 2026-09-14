@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { FaLinkedinIn } from 'react-icons/fa6';
 import { SiGithub } from 'react-icons/si';
@@ -19,6 +19,30 @@ const technologies = ['Python', 'SQL', 'Git', 'Java', 'JavaScript', 'HTML', 'CSS
 function PortfolioPage() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+
+  useEffect(() => {
+    const revealItems = document.querySelectorAll<HTMLElement>('.reveal');
+
+    if (!('IntersectionObserver' in window)) {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.16 },
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
 
   const handleCopyEmail = async () => {
     const email = 'hello@joaovictor.dev';
@@ -89,17 +113,38 @@ function PortfolioPage() {
               </button>
             </div>
           </div>
-          <aside className="portrait-panel" data-testid="panel-portrait">
-            <div className="portrait-silhouette" aria-hidden="true">
-              <span className="silhouette-head" />
-              <span className="silhouette-body" />
+          <aside className="portrait-panel lizard-panel" data-testid="panel-lizard">
+            <div className="lizard-stage">
+              <div className="lizard-label">[ ORIGINAL SPRITE // FAUNA ]</div>
+              <svg
+                className="lizard-illustration"
+                viewBox="0 0 320 240"
+                role="img"
+                aria-label="Ilustração original de um lagarto em pixel art"
+                shapeRendering="crispEdges"
+              >
+                <g className="lizard-creature">
+                  <path className="lizard-tail" d="M122 130 C85 132 63 146 29 132 C59 164 96 164 137 146" />
+                  <path className="lizard-body" d="M102 103 L151 83 L219 98 L236 130 L203 155 L139 151 L96 132 Z" />
+                  <path className="lizard-head" d="M202 96 L250 87 L285 107 L277 134 L237 137 L218 124 Z" />
+                  <path className="lizard-leg" d="M132 140 L108 170 L81 181 L91 188 L122 179 L151 151 Z" />
+                  <path className="lizard-leg lizard-leg-back" d="M188 146 L181 180 L157 198 L166 204 L195 187 L210 153 Z" />
+                  <path className="lizard-leg" d="M217 139 L241 163 L267 170 L263 180 L234 175 L204 150 Z" />
+                  <path className="lizard-foot" d="M81 181 L65 181 L58 188 L82 188 L91 184 Z" />
+                  <path className="lizard-foot" d="M157 198 L143 207 L145 214 L168 204 Z" />
+                  <path className="lizard-foot" d="M263 170 L279 172 L286 179 L263 180 Z" />
+                  <rect className="lizard-eye" x="257" y="101" width="9" height="9" />
+                  <path className="lizard-mouth" d="M248 126 L276 126" />
+                  <path className="lizard-spine" d="M137 92 L146 72 L156 88 L166 65 L177 90 L188 70 L196 96" />
+                </g>
+              </svg>
             </div>
-            <div className="portrait-caption">[ silhouette // placeholder ]</div>
+            <div className="portrait-caption">[ LIZARD // ACTIVE SPRITE ]</div>
           </aside>
         </div>
       </section>
 
-      <section className="section" id="about" aria-labelledby="about-title">
+      <section className="section reveal" id="about" aria-labelledby="about-title">
         <div className="section-inner">
           <div className="section-heading">
             <div>
@@ -128,7 +173,7 @@ function PortfolioPage() {
         </div>
       </section>
 
-      <section className="section" id="stack" aria-labelledby="stack-title">
+      <section className="section reveal" id="stack" aria-labelledby="stack-title">
         <div className="section-inner">
           <div className="section-heading">
             <div>
@@ -148,7 +193,7 @@ function PortfolioPage() {
         </div>
       </section>
 
-      <section className="section contact-section" id="contact" aria-labelledby="contact-title">
+      <section className="section contact-section reveal" id="contact" aria-labelledby="contact-title">
         <div className="section-inner">
           <div className="section-heading">
             <div>
@@ -174,14 +219,14 @@ function PortfolioPage() {
               <a className="contact-link" href="https://github.com/iago-queiroz" target="_blank" rel="noreferrer" data-testid="link-github">
                 <span className="social-icon" aria-hidden="true"><SiGithub /></span>
                 <span className="contact-link-copy">
-                  <small>github // placeholder</small>
+                  <small>github // profile</small>
                   github.com/iago-queiroz
                 </span>
               </a>
               <a className="contact-link" href="https://www.linkedin.com/in/iago-queiroz/" target="_blank" rel="noreferrer" data-testid="link-linkedin">
                 <span className="social-icon" aria-hidden="true"><FaLinkedinIn /></span>
                 <span className="contact-link-copy">
-                  <small>linkedin // placeholder</small>
+                  <small>linkedin // profile</small>
                   linkedin.com/in/iago-queiroz
                 </span>
               </a>
