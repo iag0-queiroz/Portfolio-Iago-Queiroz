@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portfólio de Iago Queiroz: Ciência da Computação, robótica competitiva e Engenharia de Dados.">
+    <title>Iago Queiroz | Caderno Técnico</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#inicio" class="header-logo" aria-label="Iago Queiroz - Início">
+          <svg class="logo-svg" viewBox="0 0 95 30" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="2" width="9" height="26" rx="1.5" fill="var(--tinta)"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M15 8C15 4.68629 17.6863 2 21 2H33C36.3137 2 39 4.6863 39 8V20C39 23.3137 36.3137 26 33 26H29.5L34 30.5H28.5L24.5 26H21C17.6863 26 15 23.3137 15 20V8ZM23 9.5C22.1716 9.5 21.5 10.1716 21.5 11V17C21.5 17.8284 22.1716 18.5 23 18.5H31C31.8284 18.5 32.5 17.8284 32.5 17V11C32.5 10.1716 31.8284 9.5 31 9.5H23Z" fill="var(--tinta)"/>
+            <rect x="45" y="20" width="22" height="6" rx="1" fill="var(--vermelho-alerta)"/>
+          </svg>
+          <span class="logo-subtext">/ CADERNO TÉCNICO</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+          <a href="#sobre">Sobre</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#stack">Stack</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero section-reveal" id="inicio" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Caderno técnico / folha 01</p>
+            <h1 id="hero-title">Iago <span>Queiroz</span></h1>
+            <p class="hero-lede">Estudante de Ciência da Computação migrando de robótica competitiva para Engenharia de Dados.</p>
+            <a class="button button-primary" href="#sobre">Conheça o percurso <span aria-hidden="true">&#8594;</span></a>
+          </div>
+          <div class="placeholder-img">
+            <span class="placeholder-corner placeholder-corner-top" aria-hidden="true"></span>
+            <img class="treecko-image" src="assets/images/treecko.png" alt="Ilustração de Treecko, o Pokémon lagarto verde">
+            <span class="placeholder-corner placeholder-corner-bottom" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="hero-note" aria-hidden="true">observação: ideias em construção</div>
+      </section>
+
+      <section class="content-section section-reveal" id="sobre" aria-labelledby="sobre-title">
+        <div class="container editorial-layout">
+          <div class="section-heading">
+            <p class="eyebrow">01 / origem</p>
+            <h2 id="sobre-title">Do campo para os dados.</h2>
+          </div>
+          <div class="editorial-sheet">
+            <p class="lead-copy">Estudante de Ciência da Computação na Universidade Federal do Maranhão (UFMA), em São Luís, MA.</p>
+            <p>Background em robótica competitiva com FRC e FTC. Atualmente, migrando a lógica de campo para Engenharia de Dados: observar, organizar, testar e transformar sinais em decisões melhores.</p>
+            <div class="fact-grid">
+              <div><span>origem</span><strong>Robótica competitiva</strong></div>
+              <div><span>formação</span><strong>UFMA / Computação</strong></div>
+              <div><span>foco atual</span><strong>Engenharia de Dados</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section projects-section section-reveal" id="projetos" aria-labelledby="projetos-title">
+        <div class="container">
+          <div class="section-heading section-heading-wide">
+            <p class="eyebrow">02 / caderno de projetos</p>
+            <h2 id="projetos-title">Trabalho em <span>movimento.</span></h2>
+          </div>
+          <div class="project-grid">
+            <article class="project-card">
+              <div class="card-meta"><span>01</span><span class="project-badge">em construção</span></div>
+              <h3>PortMind AI</h3>
+              <p>Exploração de inteligência artificial aplicada a portfólios, repertório profissional e descoberta de caminhos.</p>
+              <span class="card-mark">PM / 2026</span>
+            </article>
+            <article class="project-card project-card-accent">
+              <div class="card-meta"><span>02</span><span class="project-badge">experiência</span></div>
+              <h3>Robótica Competitiva</h3>
+              <p>Estratégia, scouting e resolução de problemas em ambientes onde cada decisão precisa encontrar o mundo físico.</p>
+              <span class="card-mark">FRC + FTC</span>
+            </article>
+            <article class="project-card">
+              <div class="card-meta"><span>03</span><span class="project-badge">direção atual</span></div>
+              <h3>Engenharia de Dados</h3>
+              <p>Construção de uma base sólida em Python, SQL e sistemas que tornam informação complexa mais confiável.</p>
+              <span class="card-mark">DATA / PATH</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section stack-section section-reveal" id="stack" aria-labelledby="stack-title">
+        <div class="container split-layout">
+          <div class="section-heading">
+            <p class="eyebrow">03 / ferramentas</p>
+            <h2 id="stack-title">Etiquetas do meu ofício.</h2>
+          </div>
+          <div class="stack-content">
+            <p>Uma caixa de ferramentas em expansão, com preferência por tecnologias que ajudam a entender o problema antes de ornamentar a solução.</p>
+            <ul class="stack-list" aria-label="Tecnologias">
+              <li>Python</li><li>SQL</li><li>Git</li><li>Java</li><li>JavaScript</li><li>HTML</li><li>CSS</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section contact-section section-reveal" id="contato" aria-labelledby="contato-title">
+        <div class="container contact-layout">
+          <div class="section-heading">
+            <p class="eyebrow">04 / canal aberto</p>
+            <h2 id="contato-title">Vamos abrir uma página?</h2>
+          </div>
+          <div class="contact-card">
+            <p class="contact-call">Interesse em Engenharia de Dados, robótica ou tecnologia?</p>
+            <div class="contact-links">
+              <a href="mailto:iagoqueiroz.dev@gmail.com">iagoqueiroz.dev@gmail.com <span aria-hidden="true">&#8594;</span></a>
+              <a href="https://github.com/iago-queiroz" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://www.linkedin.com/in/iago-queiroz/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+            </div>
+            <a class="button button-outline" href="/assets/iago-queiroz-curriculo.txt" download>Baixar currículo</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>&copy; 2026 Iago Queiroz &bull; Desenvolvido em São Luís, MA &bull; Caderno Técnico</span>
+      </div>
+    </footer>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
